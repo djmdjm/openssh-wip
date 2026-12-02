@@ -142,6 +142,20 @@ ca_cmp(struct revoked_certs *a, struct revoked_certs *b)
 	return memcmp(a->ca_blob, b->ca_blob, a->ca_blob_len);
 }
 
+/* NB. the wildcard CA has a NULL, zero-length blob */
+static int
+ca_cmp(struct revoked_certs *a, struct revoked_certs *b)
+{
+	size_t len = MINIMUM(a->ca_blob_len, b->ca_blob_len);
+	int r;
+
+	if (len != 0 && (r = memcmp(a->ca_blob, b->ca_blob, len)) != 0)
+		return r;
+	if (a->ca_blob_len == b->ca_blob_len)
+		return 0;
+	return a->ca_blob_len > b->ca_blob_len ? 1 : -1;
+}
+
 struct ssh_krl *
 ssh_krl_init(void)
 {
