@@ -305,9 +305,10 @@ The default is
 .Pa ~/.ssh/id_ecdsa ,
 .Pa ~/.ssh/id_ecdsa_sk ,
 .Pa ~/.ssh/id_ed25519 ,
-.Pa ~/.ssh/id_ed25519_sk
+.Pa ~/.ssh/id_ed25519_sk ,
+.Pa ~/.ssh/id_mldsa44_ed25519
 and
-.Pa ~/.ssh/id_mldsa44_ed25519 .
+.Pa ~/.ssh/id_slh_dsa_sha2_128f .
 Identity files may also be specified on
 a per-host basis in the configuration file.
 It is possible to have multiple
@@ -902,6 +903,8 @@ authenticator-hosted Ed25519
 MLDSA44-ED25519
 .It Pa ~/.ssh/id_rsa
 RSA
+.It Pa ~/.ssh/id_slh_dsa_sha2_128f
+SLH-DSA-SHA2-128F
 .El
 .Pp
 The user should then copy the public key
@@ -1502,6 +1505,7 @@ above.
 .It Pa ~/.ssh/id_ed25519_sk
 .It Pa ~/.ssh/id_mldsa44_ed25519
 .It Pa ~/.ssh/id_rsa
+.It Pa ~/.ssh/id_slh_dsa_sha2_128f
 Contains the private key for authentication.
 These files
 contain sensitive data and should be readable by the user but not
@@ -1518,6 +1522,7 @@ sensitive part of this file using AES-128.
 .It Pa ~/.ssh/id_ed25519_sk.pub
 .It Pa ~/.ssh/id_mldsa44_ed25519.pub
 .It Pa ~/.ssh/id_rsa.pub
+.It Pa ~/.ssh/id_slh_dsa_sha2_128f.pub
 Contains the public key for authentication.
 These files are not
 sensitive and can (but need not) be readable by anyone.
@@ -1557,6 +1562,7 @@ The file format and configuration options are described in
 .It Pa /etc/ssh/ssh_host_ed25519_key
 .It Pa /etc/ssh/ssh_host_mldsa44_ed25519_key
 .It Pa /etc/ssh/ssh_host_rsa_key
+.It Pa /etc/ssh/ssh_host_slh_dsa_sha2_128f_key
 These files contain the private parts of the host keys
 and are used for host-based authentication.
 .Pp

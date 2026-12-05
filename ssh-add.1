@@ -70,9 +70,10 @@ When run without arguments, it adds the files
 .Pa ~/.ssh/id_ecdsa ,
 .Pa ~/.ssh/id_ecdsa_sk ,
 .Pa ~/.ssh/id_ed25519 ,
-.Pa ~/.ssh/id_ed25519_sk
+.Pa ~/.ssh/id_ed25519_sk ,
+.Pa ~/.ssh/id_mldsa44_ed25519
 and
-.Pa ~/.ssh/id_mldsa44_ed25519 .
+.Pa ~/.ssh/id_slh_dsa_sha2_128f .
 After loading a private key,
 .Nm
 will try to load corresponding certificate information from the
@@ -337,9 +338,10 @@ the built-in USB HID support.
 .It Pa ~/.ssh/id_ed25519_sk
 .It Pa ~/.ssh/id_mldsa44_ed25519
 .It Pa ~/.ssh/id_rsa
+.It Pa ~/.ssh/id_slh_dsa_sha2_128f
 Contains the ECDSA, authenticator-hosted ECDSA, Ed25519,
-authenticator-hosted Ed25519, MLDSA44-ED25519
-or RSA authentication identity of the user.
+authenticator-hosted Ed25519, MLDSA44-ED25519, RSA
+or SLH-DSA-SHA2-128F authentication identity of the user.
 .El
 .Pp
 Identity files should not be readable by anyone but the user.

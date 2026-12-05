@@ -613,6 +613,8 @@ ssh_add_identity_constrained(int sock, struct sshkey *key,
 	case KEY_MLDSA87_P384_CERT:
 	case KEY_ED25519_SK:
 	case KEY_ED25519_SK_CERT:
+	case KEY_SLH_DSA_SHA2_128F:
+	case KEY_SLH_DSA_SHA2_128F_CERT:
 		type = constrained ?
 		    SSH2_AGENTC_ADD_ID_CONSTRAINED :
 		    SSH2_AGENTC_ADD_IDENTITY;

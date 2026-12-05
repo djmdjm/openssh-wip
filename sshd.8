@@ -182,9 +182,10 @@ host key files are normally not readable by anyone but root).
 The default is
 .Pa /etc/ssh/ssh_host_ecdsa_key ,
 .Pa /etc/ssh/ssh_host_ed25519_key ,
-.Pa /etc/ssh/ssh_host_mldsa44_ed25519_key
+.Pa /etc/ssh/ssh_host_mldsa44_ed25519_key ,
+.Pa /etc/ssh/ssh_host_rsa_key
 and
-.Pa /etc/ssh/ssh_host_rsa_key .
+.Pa /etc/ssh/ssh_host_slh_dsa_sha2_128f_key .
 It is possible to have multiple host key files for
 the different host key algorithms.
 .It Fl i
@@ -450,6 +451,8 @@ ssh-ed25519
 ssh-mldsa44-ed25519
 .It
 ssh-rsa
+.It
+ssh-slh-dsa-sha2-128f
 .El
 .Pp
 The comment field is not used for anything (but may be convenient for the
@@ -464,8 +467,9 @@ You don't want to type them in; instead, copy the
 .Pa id_ed25519.pub ,
 .Pa id_ed25519_sk.pub ,
 .Pa id_mldsa44_ed25519.pub ,
+.Pa id_rsa.pub ,
 or the
-.Pa id_rsa.pub
+.Pa id_slh_dsa_sha2_128f.pub
 file and edit it.
 .Pp
 .Nm
@@ -945,6 +949,7 @@ rlogin/rsh.
 .It Pa /etc/ssh/ssh_host_ed25519_key
 .It Pa /etc/ssh/ssh_host_mldsa44_ed25519_key
 .It Pa /etc/ssh/ssh_host_rsa_key
+.It Pa /etc/ssh/ssh_host_slh_dsa_sha2_128f_key
 These files contain the private parts of the host keys.
 These files should only be owned by root, readable only by root, and not
 accessible to others.
@@ -956,6 +961,7 @@ does not start if these files are group/world-accessible.
 .It Pa /etc/ssh/ssh_host_ed25519_key.pub
 .It Pa /etc/ssh/ssh_host_mldsa44_ed25519_key.pub
 .It Pa /etc/ssh/ssh_host_rsa_key.pub
+.It Pa /etc/ssh/ssh_host_slh_dsa_sha2_128f_key.pub
 These files contain the public parts of the host keys.
 These files should be world-readable but writable only by
 root.
