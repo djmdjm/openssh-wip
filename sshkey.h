@@ -65,6 +65,8 @@ enum sshkey_types {
 	KEY_MLDSA44_ED25519_CERT,
 	KEY_MLDSA87_P384,
 	KEY_MLDSA87_P384_CERT,
+	KEY_ECDSA_P384_SK,
+	KEY_ECDSA_P384_SK_CERT,
 	KEY_UNSPEC
 };
 
@@ -115,7 +117,7 @@ struct sshkey_cert {
 struct sshkey {
 	int	 type;
 	int	 flags;
-	/* KEY_ECDSA and KEY_ECDSA_SK */
+	/* KEY_ECDSA, KEY_ECDSA_SK and KEY_ECDSA_P384_SK */
 	int	 ecdsa_nid;	/* NID of curve */
 	/* libcrypto-backed keys */
 	EVP_PKEY *pkey;
@@ -128,7 +130,7 @@ struct sshkey {
 	/* KEY_MLDSA87_P384 */
 	u_char	*mldsa87_sk;
 	u_char	*mldsa87_pk;
-	/* KEY_ECDSA_SK and KEY_ED25519_SK */
+	/* KEY_ECDSA_SK, KEY_ECDSA_P384_SK and KEY_ED25519_SK */
 	char	*sk_application;
 	uint8_t	sk_flags;
 	struct sshbuf *sk_key_handle;

@@ -30,6 +30,7 @@
 /* Algs */
 #define SSH_SK_ECDSA			0x00
 #define SSH_SK_ED25519			0x01
+#define SSH_SK_ECDSA_P384		0x02
 
 /* Error codes */
 #define SSH_SK_ERR_GENERAL		-1

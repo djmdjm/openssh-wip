@@ -604,6 +604,8 @@ ssh_add_identity_constrained(int sock, struct sshkey *key,
 	case KEY_ECDSA_CERT:
 	case KEY_ECDSA_SK:
 	case KEY_ECDSA_SK_CERT:
+	case KEY_ECDSA_P384_SK:
+	case KEY_ECDSA_P384_SK_CERT:
 #endif
 	case KEY_ED25519:
 	case KEY_ED25519_CERT:

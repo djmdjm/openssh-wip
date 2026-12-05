@@ -53,8 +53,8 @@ int sshsk_enroll(int type, const char *provider_path, const char *device,
     struct sshkey **keyp, struct sshbuf *attest);
 
 /*
- * Calculate an ECDSA_SK or ED25519_SK signature using the specified key
- * and provider middleware.
+ * Calculate an ECDSA_SK, ECDSA_P384_SK or ED25519_SK signature using the
+ * specified key and provider middleware.
  *
  * Returns 0 on success or a ssherr.h error code on failure.
  */
