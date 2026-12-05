@@ -62,12 +62,13 @@ int ssh_port = SSH_DEFAULT_PORT;
 #define KT_ED25519_SK	(1<<5)
 #define KT_MLDSA44_ED25519 (1<<6)
 #define KT_MLDSA87_P384 (1<<7)
+#define KT_SLH_DSA_SHA2_128F (1<<8)
 
 #define KT_MIN		KT_RSA
-#define KT_MAX		KT_MLDSA87_P384
+#define KT_MAX		KT_SLH_DSA_SHA2_128F
 
 int get_cert = 0;
-int get_keytypes = KT_RSA|KT_ECDSA|KT_ED25519|KT_ECDSA_SK|KT_ED25519_SK|KT_MLDSA44_ED25519|KT_MLDSA87_P384;
+int get_keytypes = KT_RSA|KT_ECDSA|KT_ED25519|KT_ECDSA_SK|KT_ED25519_SK|KT_MLDSA44_ED25519|KT_MLDSA87_P384|KT_SLH_DSA_SHA2_128F;
 
 int hash_hosts = 0;		/* Hash hostname on output */
 
@@ -252,6 +253,11 @@ keygrab_ssh2(con *c)
 		myproposal[PROPOSAL_SERVER_HOST_KEY_ALGS] = get_cert ?
 		    "ssh-mldsa87-p384-cert" :
 		    "ssh-mldsa87-p384";
+		break;
+	case KT_SLH_DSA_SHA2_128F:
+		myproposal[PROPOSAL_SERVER_HOST_KEY_ALGS] = get_cert ?
+		    "ssh-slh-dsa-sha2-128f-cert" :
+		    "ssh-slh-dsa-sha2-128f";
 		break;
 	case KT_ECDSA_SK:
 		myproposal[PROPOSAL_SERVER_HOST_KEY_ALGS] = get_cert ?
@@ -819,6 +825,9 @@ main(int argc, char **argv)
 					break;
 				case KEY_MLDSA87_P384:
 					get_keytypes |= KT_MLDSA87_P384;
+					break;
+				case KEY_SLH_DSA_SHA2_128F:
+					get_keytypes |= KT_SLH_DSA_SHA2_128F;
 					break;
 				case KEY_UNSPEC:
 				default:

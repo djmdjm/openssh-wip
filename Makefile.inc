@@ -103,6 +103,8 @@ SRCS_KEY+=	libcrux-mlkem-mldsa.c
 SRCS_KEY+=	ssh-mldsa-eddsa.c
 SRCS_KEY+=	ssh-mldsa-ecdsa.c
 SRCS_KEY+=	ssherr-libcrypto.c
+SRCS_KEY+=	slh-dsa.c
+SRCS_KEY+=	ssh-slh-dsa.c
 
 .if (${OPENSSL:L} == "yes")
 SRCS_KEY+=	ed25519-openssl.c

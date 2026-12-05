@@ -417,6 +417,7 @@ get_hostkey_by_type(int type, int nid, int need_private, struct ssh *ssh)
 		case KEY_ED25519_SK_CERT:
 		case KEY_MLDSA44_ED25519_CERT:
 		case KEY_MLDSA87_P384_CERT:
+		case KEY_SLH_DSA_SHA2_128F_CERT:
 			key = sensitive_data.host_certificates[i];
 			break;
 		default:

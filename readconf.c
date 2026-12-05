@@ -2984,6 +2984,8 @@ fill_default_options(Options * options)
 		    _PATH_SSH_CLIENT_ID_MLDSA44_ED25519, 0);
 		add_identity_file(options, "~/",
 		    _PATH_SSH_CLIENT_ID_MLDSA87_P384, 0);
+		add_identity_file(options, "~/",
+		    _PATH_SSH_CLIENT_ID_SLH_DSA_SHA2_128F, 0);
 	}
 	if (options->escape_char == -1)
 		options->escape_char = '~';

@@ -199,6 +199,34 @@ int crypto_sign_mldsa44_ed25519_verify(const uint8_t sig[MLDSA44_ED25519_SIG_SZ]
     const uint8_t *ctx, size_t ctxlen,
     const uint8_t pk[MLDSA44_ED25519_PK_SZ]);
 
+/* SLH-DSA-SHA2-128f */
+#define SLH_DSA_SHA2_128F_PUBLICKEYBYTES 32
+#define SLH_DSA_SHA2_128F_SECRETKEYBYTES 64
+#define SLH_DSA_SHA2_128F_SIGBYTES 17088
+#define SLH_DSA_SHA2_128F_KEYPAIRSEEDBYTES 48
+#define SLH_DSA_SHA2_128F_SIGNSEEDBYTES 16
+
+int crypto_sign_slh_dsa_sha2_128f_keypair(
+    uint8_t pk[SLH_DSA_SHA2_128F_PUBLICKEYBYTES],
+    uint8_t sk[SLH_DSA_SHA2_128F_SECRETKEYBYTES]);
+int crypto_sign_slh_dsa_sha2_128f(
+    uint8_t sig[SLH_DSA_SHA2_128F_SIGBYTES],
+    const uint8_t *msg, size_t msglen,
+    const uint8_t sk[SLH_DSA_SHA2_128F_SECRETKEYBYTES]);
+int crypto_sign_slh_dsa_sha2_128f_verify(
+    const uint8_t sig[SLH_DSA_SHA2_128F_SIGBYTES],
+    const uint8_t *msg, size_t msglen,
+    const uint8_t pk[SLH_DSA_SHA2_128F_PUBLICKEYBYTES]);
+int crypto_sign_slh_dsa_sha2_128f_keypair_seeded(
+    uint8_t pk[SLH_DSA_SHA2_128F_PUBLICKEYBYTES],
+    uint8_t sk[SLH_DSA_SHA2_128F_SECRETKEYBYTES],
+    const uint8_t seed[SLH_DSA_SHA2_128F_KEYPAIRSEEDBYTES]);
+int crypto_sign_slh_dsa_sha2_128f_seeded(
+    uint8_t sig[SLH_DSA_SHA2_128F_SIGBYTES],
+    const uint8_t *msg, size_t msglen,
+    const uint8_t sk[SLH_DSA_SHA2_128F_SECRETKEYBYTES],
+    const uint8_t *seed);
+
 /* Utility */
 void sha3_256(uint8_t digest[32], const uint8_t *data, size_t len);
 void sha3_512(uint8_t digest[64], const uint8_t *data, size_t len);

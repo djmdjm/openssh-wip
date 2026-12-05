@@ -274,6 +274,10 @@ ask_filename(struct passwd *pw, const char *prompt)
 		case KEY_MLDSA87_P384_CERT:
 			name = _PATH_SSH_CLIENT_ID_MLDSA87_P384;
 			break;
+		case KEY_SLH_DSA_SHA2_128F:
+		case KEY_SLH_DSA_SHA2_128F_CERT:
+			name = _PATH_SSH_CLIENT_ID_SLH_DSA_SHA2_128F;
+			break;
 		default:
 			fatal("bad key type");
 		}
@@ -1055,6 +1059,8 @@ do_gen_all_hostkeys(struct passwd *pw)
 		{ "mldsa87-p384", "MLDSA87-P384",
 		     _PATH_HOST_MLDSA87_P384_KEY_FILE },
 #endif /* WITH_OPENSSL */
+		{ "slh-dsa-sha2-128f", "SLH-DSA-SHA2-128F",
+		    _PATH_HOST_SLH_DSA_SHA2_128F_KEY_FILE },
 		{ NULL, NULL, NULL }
 	};
 
@@ -3448,7 +3454,8 @@ usage(void)
 	    "usage: ssh-keygen [-q] [-a rounds] [-b bits] [-C comment] [-f output_keyfile]\n"
 	    "                  [-m format] [-N new_passphrase] [-O option]\n"
 	    "                  [-t ecdsa|ecdsa-sk|ed25519|ed25519-sk|mldsa44-ed25519|\n"
-	    "                      mldsa87-p384|rsa] [-w provider] [-Z cipher]\n"
+	    "                      mldsa87-p384|slh-dsa-sha2-128f|rsa] [-w provider]\n"
+	    "                  [-Z cipher]\n"
 	    "       ssh-keygen -p [-a rounds] [-f keyfile] [-m format] [-N new_passphrase]\n"
 	    "                   [-P old_passphrase] [-Z cipher]\n"
 #ifdef WITH_OPENSSL

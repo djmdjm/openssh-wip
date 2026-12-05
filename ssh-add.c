@@ -84,6 +84,7 @@ static char *default_files[] = {
 #ifdef WITH_OPENSSL
 	_PATH_SSH_CLIENT_ID_MLDSA87_P384,
 #endif /* WITH_OPENSSL */
+	_PATH_SSH_CLIENT_ID_SLH_DSA_SHA2_128F,
 	NULL
 };
 
